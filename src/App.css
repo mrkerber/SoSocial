@@ -1,0 +1,262 @@
+#root {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ── Post Creator Layout ── */
+.post-creator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Header ── */
+.app-header {
+  text-align: center;
+  color: #ffffff;
+}
+
+.app-header h1 {
+  font-size: 2.8rem;
+  margin: 0 0 0.25rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ── Sections ── */
+.template-section,
+.input-section,
+.output-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.template-section h2,
+.output-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Template Grid ── */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.template-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.template-card:hover {
+  border-color: #667eea;
+  background: #f0f0ff;
+  transform: translateY(-1px);
+}
+
+.template-card.selected {
+  border-color: #667eea;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.template-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.template-label {
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Input Section ── */
+.input-label {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.post-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #374151;
+  resize: vertical;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.post-input:focus {
+  border-color: #667eea;
+}
+
+.input-hint {
+  margin: 0.4rem 0 1rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.generate-button {
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.generate-button:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.generate-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Generated Post ── */
+.generated-post {
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  word-break: break-word;
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+}
+
+/* ── Platform Limits ── */
+.platform-limits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.platform-badge {
+  display: grid;
+  grid-template-columns: 110px 1fr 80px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.platform-name {
+  font-weight: 500;
+  color: #374151;
+}
+
+.char-bar {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.char-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.char-count {
+  text-align: right;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.char-count.over {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ── Action Buttons ── */
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.copy-button {
+  flex: 1;
+  padding: 0.75rem;
+  background: #374151;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.copy-button:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+}
+
+.copy-button.copied {
+  background: #059669;
+}
+
+.reset-button {
+  padding: 0.75rem 1.25rem;
+  background: #f3f4f6;
+  color: #374151;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.reset-button:hover {
+  background: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+  .template-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .platform-badge {
+    grid-template-columns: 90px 1fr 70px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
